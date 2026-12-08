@@ -1,5 +1,8 @@
 # envdiff
 
+[![CI](https://github.com/rfc1180/envdiff/actions/workflows/ci.yml/badge.svg)](https://github.com/rfc1180/envdiff/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 Safely diff two `.env` files across `dev`, `staging`, and `prod` **without ever printing secret values**.
 
 ## Why
@@ -9,6 +12,10 @@ Running `diff .env.dev .env.prod` dumps API keys, database passwords, and JWT se
 ## Install
 
 ```bash
+# Try instantly without installing (requires uv)
+uvx --from git+https://github.com/rfc1180/envdiff.git envdiff --help
+
+# Or install permanently
 pip install git+https://github.com/rfc1180/envdiff.git@v0.1.0
 ```
 
@@ -41,6 +48,11 @@ envdiff .env.dev .env.prod --show-non-secrets
 | `--ignore-key GLOB` | Ignore keys matching glob pattern (repeatable) |
 | `--show-non-secrets` | Show raw values only for keys/values not classified as sensitive |
 | `--version` | Print installed version |
+
+## Related
+
+- [envguard](https://github.com/rfc1180/envguard) — `.env` validator, secret-leak catcher & template generator
+- [dockaudit](https://github.com/rfc1180/dockaudit) — offline security & bloat linter for Dockerfile and Compose
 
 ## License
 
